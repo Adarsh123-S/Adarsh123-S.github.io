@@ -1,0 +1,410 @@
+<title>Adarsh S Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Adarsh S, a computer science student and software developer interested in AI. One dark navy page with case studies for four AI internship projects (rule-based chatbot, classification, recommendation, text recognition), other projects, skills, education and contact details. Also called a developer portfolio or resume website.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: dark navy engineering notebook. Left-aligned hero with a live status card of the four shipped projects; case studies in a two-column grid; quiet rows for everything else. */
+:root {
+  --bg: #0a1628;
+  --surface: #0f2038;
+  --surface-2: #14294a;
+  --line: #1f3558;
+  --fg: #e6eef8;
+  --muted: #94a8c4;
+  --accent: #22d3ee;
+  --accent-2: #3b82f6;
+  --good: #34d399;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(10, 22, 40, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { font-family: var(--display); font-weight: 700; text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 4px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { text-decoration: none; color: var(--muted); font-size: 14px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; transition: color .15s, background .15s; }
+.nav a:hover { color: var(--fg); background: var(--surface); }
+
+/* hero */
+.hero { padding-block: 72px 56px; background: radial-gradient(900px 380px at 85% -10%, rgba(34, 211, 238, 0.14), transparent 70%), radial-gradient(700px 360px at 0% 0%, rgba(59, 130, 246, 0.14), transparent 70%); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: center; }
+.eyebrow { font: 500 13px/1 var(--mono); color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); font-weight: 700; letter-spacing: -0.02em; }
+.hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.role { font-family: var(--display); font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--fg); margin-top: 14px; font-weight: 500; }
+.lede { color: var(--muted); max-width: 52ch; margin-top: 18px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); transition: transform .15s, border-color .15s, background .15s; }
+.btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #04101f; border-color: transparent; }
+.btn.primary:hover { border-color: transparent; filter: brightness(1.06); }
+
+.status { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.7); min-width: 0; }
+.status header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.status h2 { font-size: 1rem; font-weight: 600; }
+.status .tag { font: 500 12px/1 var(--mono); color: var(--good); }
+.status ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.status li a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); text-decoration: none; transition: background .15s; }
+.status li a:hover { background: #1a3560; }
+.status .n { font: 500 12px/1 var(--mono); color: var(--accent); }
+.status .t { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.status .go { color: var(--muted); font-size: 13px; }
+.status footer { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+/* sections */
+section { padding-block: 64px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
+.sec-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
+.sec-head p { color: var(--muted); font-size: 15px; }
+.divider { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; }
+.about p + p { margin-top: 14px; }
+.about p { color: #c4d2e6; }
+.facts { display: grid; gap: 0; align-content: start; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; text-align: right; font-weight: 500; }
+.facts { margin: 0; }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 16px; align-items: start; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.skill h3 { font-size: 0.95rem; color: var(--accent); font-weight: 600; margin-bottom: 12px; font-family: var(--mono); letter-spacing: 0.02em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: #d3dff0; }
+
+/* case studies */
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; transition: border-color .2s, transform .2s; }
+.case:hover { border-color: #2b5b86; transform: translateY(-2px); }
+.case .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+.case .meta .due { color: var(--muted); text-transform: none; letter-spacing: 0; }
+.case h3 { font-size: 1.35rem; font-weight: 600; }
+.case dl { margin: 0; display: grid; gap: 12px; }
+.case dt { font: 500 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+.case dd { margin: 0; font-size: 15px; color: #c4d2e6; }
+.result { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--fg); }
+.result b { color: var(--good); font-weight: 600; }
+.case .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 4px; }
+.case .foot .link { margin-left: auto; padding-left: 8px; }
+.link { font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.link:hover { border-bottom-color: var(--accent); }
+
+/* other projects */
+.rows { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; gap: 20px; padding: 18px 20px; border-bottom: 1px solid var(--line); align-items: center; }
+.row:last-child { border-bottom: 0; }
+.row h3 { font-size: 1.05rem; font-weight: 600; }
+.row p { color: #c4d2e6; font-size: 15px; }
+.row .stack { font: 400 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* education */
+.edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; min-width: 0; }
+.card .when { font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px; }
+.card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+.card p { color: #c4d2e6; font-size: 15px; }
+
+/* contact */
+.contact { background: linear-gradient(135deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 5vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.contact h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+.contact p { color: var(--muted); margin-top: 12px; max-width: 44ch; }
+.reach { display: grid; gap: 12px; min-width: 0; }
+.reach .item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); min-width: 0; }
+.reach .label { font: 500 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.reach .val { font-size: 15px; overflow-wrap: anywhere; user-select: all; }
+.reach a.val { text-decoration: none; color: var(--fg); }
+.copy { flex: none; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font: 500 13px var(--body); cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+
+footer.site { padding-block: 28px 36px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 48px 40px; }
+  .cases, .edu { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  section { padding-block: 48px; }
+}
+@media (max-width: 520px) {
+  .brand { font-size: 15px; }
+  .nav a { padding: 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home">Adarsh<span> S</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#internship">Internship</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Computer science student · Bengaluru</p>
+        <h1>Hi, I'm <span class="grad">Adarsh S</span></h1>
+        <p class="role">Software Developer &amp; AI Enthusiast</p>
+        <p class="lede">I build practical projects in Python and the web, from rule-based chatbots to classifiers and OCR pipelines. I like understanding how a system works well enough to explain it, and to fix it when it is wrong.</p>
+        <div class="cta">
+          <a class="btn primary" href="#internship">See my AI projects</a>
+          <a class="btn" href="https://github.com/Adarsh123-S" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+      </div>
+
+      <aside class="status" aria-label="DecodeLabs internship projects">
+        <header>
+          <h2>DecodeLabs AI internship</h2>
+          <span class="tag">4 of 4 submitted</span>
+        </header>
+        <ul>
+          <li><a href="https://github.com/Adarsh123-S/rule-based-chatbot" target="_blank" rel="noopener"><span class="n">P1</span><span class="t">Rule-based chatbot</span><span class="go">Code</span></a></li>
+          <li><a href="https://github.com/Adarsh123-S/ai-data-classification" target="_blank" rel="noopener"><span class="n">P2</span><span class="t">Data classification</span><span class="go">Code</span></a></li>
+          <li><a href="https://github.com/Adarsh123-S/ai-recommendation-system" target="_blank" rel="noopener"><span class="n">P3</span><span class="t">Recommendation engine</span><span class="go">Code</span></a></li>
+          <li><a href="https://github.com/Adarsh123-S/ai-text-recognition" target="_blank" rel="noopener"><span class="n">P4</span><span class="t">Text recognition (OCR)</span><span class="go">Code</span></a></li>
+        </ul>
+        <footer>Batch 2026 · each repo has a README, run steps and sample output.</footer>
+      </aside>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><h2>About</h2></div>
+      <div class="about">
+        <div>
+          <p>I am a Computer Science and Engineering student at Global Academy of Technology, Bengaluru. I am interested in software development, artificial intelligence and solving problems that people actually run into.</p>
+          <p>I learn by building. This year that meant four AI projects for the DecodeLabs internship, plus a lost-and-found system on MySQL, a food-sharing platform in Flask, and an SMS spam detector. I am looking for internships where I can keep building, learn from experienced developers and contribute to a team.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>B.E. Computer Science &amp; Engineering</dd></div>
+          <div><dt>College</dt><dd>Global Academy of Technology</dd></div>
+          <div><dt>Semester</dt><dd>5th, graduating 2028</dd></div>
+          <div><dt>Focus</dt><dd>Python, AI/ML, web</dd></div>
+          <div><dt>Open to</dt><dd>Internships</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>Skills</h2><p>What I have used in the projects below.</p></div>
+      <div class="skills">
+        <div class="skill"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">C</span><span class="chip">SQL</span></div></div>
+        <div class="skill"><h3>Web</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Flask</span></div></div>
+        <div class="skill"><h3>Data</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">pandas</span></div></div>
+        <div class="skill"><h3>AI / ML</h3><div class="chips"><span class="chip">Machine Learning</span><span class="chip">scikit-learn</span><span class="chip">NLP</span><span class="chip">RAG</span><span class="chip">Gemini API</span><span class="chip">OpenCV</span><span class="chip">Tesseract OCR</span></div></div>
+        <div class="skill"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="internship">
+    <div class="wrap">
+      <div class="sec-head"><h2>AI internship case studies</h2><p>DecodeLabs · Artificial Intelligence track · Batch 2026</p></div>
+      <div class="cases">
+
+        <article class="case">
+          <div class="meta"><span>Project 1</span><span class="due">Control flow</span></div>
+          <h3>Rule-based AI chatbot</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Simulate a basic conversation using only explicit decision logic, before any machine learning.</dd></div>
+            <div><dt>What I built</dt><dd>A command-line bot that greets, remembers the user's name, tells the time and date, tells jokes and exits on command. Replies come from an if / elif / else chain inside a continuous loop, with a fallback reply for anything it does not know.</dd></div>
+          </dl>
+          <div class="result"><b>Result:</b> runs until the user types bye; unknown input never crashes it.</div>
+          <div class="foot"><span class="chip">Python</span><a class="link" href="https://github.com/Adarsh123-S/rule-based-chatbot" target="_blank" rel="noopener">View repository →</a></div>
+        </article>
+
+        <article class="case">
+          <div class="meta"><span>Project 2</span><span class="due">Supervised learning</span></div>
+          <h3>Data classification</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Train a model to classify iris flowers into three species from four measurements.</dd></div>
+            <div><dt>What I built</dt><dd>A pipeline that loads and inspects the dataset, makes a stratified 80/20 train and test split, trains K-Nearest Neighbors and a Decision Tree, and compares them with confusion matrices and classification reports. It then predicts on new flowers.</dd></div>
+          </dl>
+          <div class="result"><b>Result:</b> 100% test accuracy with KNN (k=5) and 96.67% with the tree. The test set is only 30 samples, so the numbers move with the split.</div>
+          <div class="foot"><span class="chip">Python</span><span class="chip">scikit-learn</span><a class="link" href="https://github.com/Adarsh123-S/ai-data-classification" target="_blank" rel="noopener">View repository →</a></div>
+        </article>
+
+        <article class="case">
+          <div class="meta"><span>Project 3</span><span class="due">Similarity logic</span></div>
+          <h3>Recommendation engine</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Recommend items from a user's stated preferences, and explain why.</dd></div>
+            <div><dt>What I built</dt><dd>CineMatch, a content-based movie recommender. Each of 22 movies is a set of genre tags. Scores average Jaccard and cosine similarity, and the user can search by interests or by a movie they already like.</dd></div>
+          </dl>
+          <div class="result"><b>Result:</b> top 5 matches with a match percentage and the shared tags behind each one, so every suggestion is explainable.</div>
+          <div class="foot"><span class="chip">Python</span><a class="link" href="https://github.com/Adarsh123-S/ai-recommendation-system" target="_blank" rel="noopener">View repository →</a></div>
+        </article>
+
+        <article class="case">
+          <div class="meta"><span>Project 4</span><span class="due">Computer vision</span></div>
+          <h3>Text recognition (OCR)</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Make a machine read text from an image using a pre-trained model.</dd></div>
+            <div><dt>What I built</dt><dd>A pipeline that converts an image to grayscale, applies Otsu thresholding with OpenCV, reads it with Tesseract through pytesseract, and prints each word with its confidence. It also saves an image with a box around every detected word.</dd></div>
+          </dl>
+          <div class="result"><b>Result:</b> 11 of 11 words found at 95.3% average confidence. It read "AI" as "Al", which is a good reminder to check model output.</div>
+          <div class="foot"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">Tesseract</span><a class="link" href="https://github.com/Adarsh123-S/ai-text-recognition" target="_blank" rel="noopener">View repository →</a></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><h2>More projects</h2><p>Coursework and personal builds.</p></div>
+      <div class="rows">
+        <div class="row">
+          <h3>TrustSphere AI</h3>
+          <p>Multimodal AI platform that detects scams and phishing.</p>
+          <a class="link" href="https://github.com/Chandana01308/TrustSphereAI" target="_blank" rel="noopener">Repository →</a>
+        </div>
+        <div class="row">
+          <h3>FoundIt</h3>
+          <p>Lost and found management system. People report lost or found items, search, match them and file claims; staff track status through to return.</p>
+          <span class="stack">DBMS · MySQL</span>
+        </div>
+        <div class="row">
+          <h3>SharePlate</h3>
+          <p>Food-sharing platform that connects people who have extra food with people who can use it.</p>
+          <span class="stack">Flask</span>
+        </div>
+        <div class="row">
+          <h3>TrustChat</h3>
+          <p>Detects SMS spam and malicious messages using machine learning.</p>
+          <span class="stack">Machine learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head"><h2>Education and experience</h2></div>
+      <div class="edu">
+        <div class="card">
+          <div class="when">2024 – 2028</div>
+          <h3>B.E. in Computer Science and Engineering</h3>
+          <p>Global Academy of Technology, Bengaluru. Currently in the 5th semester.</p>
+        </div>
+        <div class="card">
+          <div class="when">2026</div>
+          <h3>AI Engineering intern, DecodeLabs</h3>
+          <p>Completed four projects: a rule-based chatbot, a classifier, a recommendation engine and an OCR pipeline, each published on GitHub with documentation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Let's work together</h2>
+          <p>I am looking for software and AI internships. If you have something I could help build, I would like to hear about it.</p>
+        </div>
+        <div class="reach">
+          <div class="item">
+            <div>
+              <div class="label">Email</div>
+              <div class="val" id="email">adarshsadarsh06@gmail.com</div>
+            </div>
+            <button class="copy" type="button" id="copy-email">Copy</button>
+          </div>
+          <div class="item">
+            <div>
+              <div class="label">GitHub</div>
+              <a class="val" href="https://github.com/Adarsh123-S" target="_blank" rel="noopener">github.com/Adarsh123-S</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Adarsh S</span>
+    <span>Bengaluru, India</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-email');
+  var email = document.getElementById('email');
+  if (!btn || !email) return;
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    function done(ok) {
+      btn.textContent = ok ? 'Copied' : 'Select and copy';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+    }
+    function fallback() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(email);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+      done(false);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
